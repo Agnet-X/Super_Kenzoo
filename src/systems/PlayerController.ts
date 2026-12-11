@@ -2,6 +2,14 @@ import Phaser from 'phaser';
 import { PLAYER_PHYSICS } from '../game/Constants';
 import { AudioManager } from './AudioManager';
 
+export interface VirtualInputState {
+  left: boolean;
+  right: boolean;
+  jump: boolean;
+  superJump: boolean;
+  throwRock: boolean;
+}
+
 export interface MovementStepResult {
   grounded: boolean;
   moveDir: -1 | 0 | 1;
@@ -37,6 +45,14 @@ export class PlayerController {
   private isJumpingUp = false;
   private isSuperJumping = false;
 
+  private virtualInput: VirtualInputState = {
+    left: false,
+    right: false,
+    jump: false,
+    superJump: false,
+    throwRock: false,
+  };
+
   constructor(scene: Phaser.Scene) {
     const kb = scene.input.keyboard!;
     this.keys = {
@@ -52,6 +68,14 @@ export class PlayerController {
     };
   }
 
+  public setVirtualInput(input: VirtualInputState): void {
+    this.virtualInput.left = input.left;
+    this.virtualInput.right = input.right;
+    this.virtualInput.jump = input.jump;
+    this.virtualInput.superJump = input.superJump;
+    this.virtualInput.throwRock = input.throwRock;
+  }
+
   public resetInput(): void {
     this.coyoteTimerMs = 0;
     this.jumpBufferMs = 0;
@@ -60,6 +84,11 @@ export class PlayerController {
     this.wasSuperJumpHeld = false;
     this.wasThrowHeld = false;
     this.isJumpingUp = false;
+    this.virtualInput.left = false;
+    this.virtualInput.right = false;
+    this.virtualInput.jump = false;
+    this.virtualInput.superJump = false;
+    this.virtualInput.throwRock = false;
 
     Object.values(this.keys).forEach((key) => {
       key.reset();
@@ -122,12 +151,16 @@ export class PlayerController {
       this.superJumpCooldownMs = Math.max(0, this.superJumpCooldownMs - deltaMs);
     }
 
-    // Read raw keyboard state every frame so edge detectors never go stale
-    const leftDown = this.keys.left.isDown || this.keys.a.isDown;
-    const rightDown = this.keys.right.isDown || this.keys.d.isDown;
-    const jumpDown = this.keys.space.isDown || this.keys.up.isDown || this.keys.w.isDown;
-    const superJumpDown = this.keys.q.isDown;
-    const throwDown = this.keys.e.isDown;
+    // Read raw keyboard + virtual touch state every frame so edge detectors never go stale
+    const leftDown = this.keys.left.isDown || this.keys.a.isDown || this.virtualInput.left;
+    const rightDown = this.keys.right.isDown || this.keys.d.isDown || this.virtualInput.right;
+    const jumpDown =
+      this.keys.space.isDown ||
+      this.keys.up.isDown ||
+      this.keys.w.isDown ||
+      this.virtualInput.jump;
+    const superJumpDown = this.keys.q.isDown || this.virtualInput.superJump;
+    const throwDown = this.keys.e.isDown || this.virtualInput.throwRock;
 
     const jumpPressed = jumpDown && !this.wasJumpHeld;
     const superJumpPressed = superJumpDown && !this.wasSuperJumpHeld;

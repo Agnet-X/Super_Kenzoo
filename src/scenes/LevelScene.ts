@@ -36,6 +36,7 @@ import { ProgressionManager } from '../systems/ProgressionManager';
 import { HUD } from '../ui/HUD';
 import { showKenzyNotificationToast } from '../ui/KenzyCelebrations';
 import { PauseMenu } from '../ui/PauseMenu';
+import { TouchControls } from '../ui/TouchControls';
 
 export interface LevelSceneData {
   levelId?: number;
@@ -60,6 +61,7 @@ export class LevelScene extends Phaser.Scene {
   private collisionSystem!: CollisionSystem;
   private hud!: HUD;
   private pauseMenu!: PauseMenu;
+  private touchControls!: TouchControls;
 
   private mountainsLayer!: Phaser.GameObjects.TileSprite;
   private hillsLayer!: Phaser.GameObjects.TileSprite;
@@ -228,6 +230,7 @@ export class LevelScene extends Phaser.Scene {
       onLevelSelect: () => this.goToLevelSelect(),
       onMainMenu: () => this.goToMainMenu(),
     });
+    this.touchControls = new TouchControls(this);
 
     // Level 5 Boss (King Thornback)
     if (this.levelData.boss) {
@@ -252,9 +255,11 @@ export class LevelScene extends Phaser.Scene {
         },
         onSuperJumpStateChanged: (cooldownRemainingMs, justActivated) => {
           this.hud.updateSuperJump(cooldownRemainingMs, justActivated);
+          this.touchControls?.updateSuperJumpCooldown(cooldownRemainingMs);
         },
         onPowerRockChanged: (hasRock) => {
           this.hud.updatePowerRock(hasRock);
+          this.touchControls?.updatePowerRock(hasRock);
         },
         onThrowPowerRock: (spawnX, spawnY, dir) => {
           const projectile = new PowerRockProjectile(
@@ -664,6 +669,7 @@ export class LevelScene extends Phaser.Scene {
       bm.updateCooldown(dtMs);
     }
 
+    this.player.controller.setVirtualInput(this.touchControls.getInputState());
     this.player.update(dtMs);
 
     this.projectiles = this.projectiles.filter((p) => p.active && !p.isConsumed());
@@ -738,6 +744,7 @@ export class LevelScene extends Phaser.Scene {
     }
 
     this.transitioning = true;
+    this.touchControls.setGameplayActive(false);
     this.scene.start(SCENE_KEYS.GAME_OVER, {
       levelId: this.levelData.id,
       coinsCollected: this.checkpointManager.getTotalCoins(),
@@ -748,6 +755,7 @@ export class LevelScene extends Phaser.Scene {
   private handleVictory(goalFlag: GoalFlag): void {
     if (this.transitioning) return;
     this.transitioning = true;
+    this.touchControls.setGameplayActive(false);
 
     const collected = this.checkpointManager.getTotalCoins();
     ProgressionManager.completeLevel(this.levelData.id, collected);
@@ -770,6 +778,7 @@ export class LevelScene extends Phaser.Scene {
   private handleBossVictory(): void {
     if (this.transitioning) return;
     this.transitioning = true;
+    this.touchControls.setGameplayActive(false);
 
     const collected = this.checkpointManager.getTotalCoins();
     ProgressionManager.completeLevel(this.levelData.id, collected);
@@ -798,6 +807,7 @@ export class LevelScene extends Phaser.Scene {
     this.paused = shouldPause;
 
     this.player.controller.resetInput();
+    this.touchControls.setGameplayActive(!this.paused);
 
     if (this.paused) {
       this.physics.world.pause();
@@ -849,5 +859,6 @@ export class LevelScene extends Phaser.Scene {
     this.particleManager?.destroy();
     this.hud?.destroy();
     this.pauseMenu?.destroy();
+    this.touchControls?.destroy();
   }
 }

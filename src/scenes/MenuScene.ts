@@ -65,25 +65,25 @@ export class MenuScene extends Phaser.Scene {
       this.add.image(x + 24, groundY + 72, TEXTURE_KEYS.TERRAIN_HILLS, 3);
     }
 
-    this.add.image(135, groundY, TEXTURE_KEYS.TREE_ROUND).setOrigin(0.5, 1);
-    this.add.image(250, groundY, TEXTURE_KEYS.FLOWER_PATCH).setOrigin(0.5, 1);
-    this.add.image(1135, groundY, TEXTURE_KEYS.TREE_ROUND).setOrigin(0.5, 1);
-    this.add.image(1020, groundY, TEXTURE_KEYS.BUSH).setOrigin(0.5, 1);
+    this.add.image(105, groundY, TEXTURE_KEYS.TREE_ROUND).setOrigin(0.5, 1);
+    this.add.image(195, groundY, TEXTURE_KEYS.FLOWER_PATCH).setOrigin(0.5, 1);
+    this.add.image(1165, groundY, TEXTURE_KEYS.TREE_ROUND).setOrigin(0.5, 1);
+    this.add.image(1055, groundY, TEXTURE_KEYS.BUSH).setOrigin(0.5, 1);
 
-    this.kenzooMascot = this.add.sprite(330, groundY - 46, TEXTURE_KEYS.KENZOO_NORMAL, 0);
-    this.kenzooMascot.setScale(1.7);
+    this.kenzooMascot = this.add.sprite(275, groundY - 44, TEXTURE_KEYS.KENZOO_NORMAL, 0);
+    this.kenzooMascot.setScale(1.65);
     this.kenzooMascot.play(ANIM_KEYS.KENZOO_NORMAL_IDLE);
 
     this.tweens.add({
       targets: this.kenzooMascot,
-      y: groundY - 56,
+      y: groundY - 54,
       duration: 900,
       yoyo: true,
       repeat: -1,
       ease: 'Sine.easeInOut',
     });
 
-    const coinX = [910, 960, 1010];
+    const coinX = [955, 1000, 1045];
     coinX.forEach((cx, i) => {
       const coin = this.add.sprite(cx, groundY - 68, TEXTURE_KEYS.COIN, 0);
       coin.setScale(1.15);
@@ -102,32 +102,32 @@ export class MenuScene extends Phaser.Scene {
     // Eye-catching Top-Left Kenzy Message Card & Direct "See All 5 Messages" Button
     this.createTopLeftKenzyMessageCard();
 
-    const titleShadow = this.add.text(GAME_WIDTH / 2 + 4, 134, 'SUPER KENZOO', {
+    const titleShadow = this.add.text(GAME_WIDTH / 2 + 4, 114, 'SUPER KENZOO', {
       fontFamily: 'Outfit, sans-serif',
-      fontSize: '74px',
+      fontSize: '58px',
       fontStyle: '800',
       color: '#0F172A',
     });
     titleShadow.setOrigin(0.5);
 
-    const title = this.add.text(GAME_WIDTH / 2, 128, 'SUPER KENZOO', {
+    const title = this.add.text(GAME_WIDTH / 2, 108, 'SUPER KENZOO', {
       fontFamily: 'Outfit, sans-serif',
-      fontSize: '74px',
+      fontSize: '58px',
       fontStyle: '800',
       color: '#FACC15',
       stroke: '#0F172A',
-      strokeThickness: 10,
+      strokeThickness: 8,
     });
     title.setOrigin(0.5);
 
     const playLevel = ProgressionManager.getRecommendedPlayLevel();
     const subtitle = this.add.text(
       GAME_WIDTH / 2,
-      190,
+      164,
       'Five-World Platformer Adventure',
       {
         fontFamily: 'Plus Jakarta Sans, sans-serif',
-        fontSize: '20px',
+        fontSize: '19px',
         fontStyle: '700',
         color: '#FFFFFF',
         stroke: '#0F172A',
@@ -139,9 +139,9 @@ export class MenuScene extends Phaser.Scene {
     // Primary Play Button
     createArcadeButton(this, {
       x: GAME_WIDTH / 2 - 145,
-      y: 274,
+      y: 238,
       width: 260,
-      height: 58,
+      height: 56,
       label: playLevel > 1 ? `Play (Level ${playLevel})` : 'Play Game',
       variant: 'primary',
       onClick: () => this.startGame(playLevel),
@@ -150,17 +150,17 @@ export class MenuScene extends Phaser.Scene {
     // Level Select Button (All 5 Levels Unlocked)
     createArcadeButton(this, {
       x: GAME_WIDTH / 2 + 145,
-      y: 274,
+      y: 238,
       width: 260,
-      height: 58,
+      height: 56,
       label: 'Level Select (All 5)',
       variant: 'secondary',
       onClick: () => this.scene.start(SCENE_KEYS.LEVEL_SELECT),
     });
 
-    createPanelBox(this, GAME_WIDTH / 2, 466, 540, 218, 0x0f172a, 0.86);
+    createPanelBox(this, GAME_WIDTH / 2, 434, 540, 224, 0x0f172a, 0.86);
 
-    const controlsTitle = this.add.text(GAME_WIDTH / 2, 381, 'Controls', {
+    const controlsTitle = this.add.text(GAME_WIDTH / 2, 348, 'Controls', {
       fontFamily: 'Outfit, sans-serif',
       fontSize: '21px',
       fontStyle: '700',
@@ -178,7 +178,7 @@ export class MenuScene extends Phaser.Scene {
     ];
 
     controlsRows.forEach(([action, keys], idx) => {
-      const ry = 415 + idx * 27;
+      const ry = 384 + idx * 27;
       this.add
         .text(GAME_WIDTH / 2 - 230, ry, action, {
           fontFamily: 'Plus Jakarta Sans, sans-serif',
@@ -198,6 +198,17 @@ export class MenuScene extends Phaser.Scene {
         .setOrigin(1, 0.5);
     });
 
+    this.add
+      .text(GAME_WIDTH / 2, 566, 'On Mobile / Tablet: Touch buttons appear automatically during play', {
+        fontFamily: 'Plus Jakarta Sans, sans-serif',
+        fontSize: '13px',
+        fontStyle: '700',
+        color: '#E2E8F0',
+        stroke: '#0F172A',
+        strokeThickness: 3,
+      })
+      .setOrigin(0.5);
+
     const onEnterOrSpace = (event: KeyboardEvent) => {
       if (this.messagesModal) return;
       if (event.code === 'Enter' || event.code === 'Space') {
@@ -216,10 +227,10 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private createTopLeftKenzyMessageCard(): void {
-    const cardW = 342;
-    const cardH = 166;
-    const cardX = 20 + cardW / 2;
-    const cardY = 18 + cardH / 2;
+    const cardW = 300;
+    const cardH = 152;
+    const cardX = 18 + cardW / 2;
+    const cardY = 16 + cardH / 2;
 
     const card = this.add.container(cardX, cardY);
     card.setDepth(20);
@@ -227,9 +238,9 @@ export class MenuScene extends Phaser.Scene {
     // Vivid pulsing outer halo so the message box immediately catches the eye
     const halo = this.add.graphics();
     halo.fillStyle(0xfacc15, 0.34);
-    halo.fillRoundedRect(-cardW / 2 - 7, -cardH / 2 - 7, cardW + 14, cardH + 14, 22);
-    halo.lineStyle(2.5, 0xf472b6, 0.75);
-    halo.strokeRoundedRect(-cardW / 2 - 5, -cardH / 2 - 5, cardW + 10, cardH + 10, 20);
+    halo.fillRoundedRect(-cardW / 2 - 6, -cardH / 2 - 6, cardW + 12, cardH + 12, 20);
+    halo.lineStyle(2, 0xf472b6, 0.75);
+    halo.strokeRoundedRect(-cardW / 2 - 4, -cardH / 2 - 4, cardW + 8, cardH + 8, 18);
 
     const bg = this.add.graphics();
     bg.fillStyle(0x1e1038, 0.96);
@@ -241,36 +252,36 @@ export class MenuScene extends Phaser.Scene {
 
     // Top Envelope Icon + Notification Seal
     const envG = this.add.graphics();
-    const envX = cardW / 2 - 36;
-    const envY = -cardH / 2 + 30;
+    const envX = cardW / 2 - 34;
+    const envY = -cardH / 2 + 28;
     envG.fillStyle(0xfacc15, 1);
-    envG.fillRoundedRect(envX - 18, envY - 12, 36, 24, 5);
-    envG.lineStyle(2.2, 0x0f172a, 1);
-    envG.strokeRoundedRect(envX - 18, envY - 12, 36, 24, 5);
+    envG.fillRoundedRect(envX - 16, envY - 11, 32, 22, 5);
+    envG.lineStyle(2, 0x0f172a, 1);
+    envG.strokeRoundedRect(envX - 16, envY - 11, 32, 22, 5);
     envG.beginPath();
-    envG.moveTo(envX - 16, envY - 10);
-    envG.lineTo(envX, envY + 3);
-    envG.lineTo(envX + 16, envY - 10);
+    envG.moveTo(envX - 14, envY - 9);
+    envG.lineTo(envX, envY + 2);
+    envG.lineTo(envX + 14, envY - 9);
     envG.strokePath();
     // Pink notification dot on envelope
     envG.fillStyle(0xec4899, 1);
-    envG.fillCircle(envX + 16, envY - 12, 8);
+    envG.fillCircle(envX + 14, envY - 11, 7.5);
     envG.lineStyle(1.5, 0xffffff, 1);
-    envG.strokeCircle(envX + 16, envY - 12, 8);
+    envG.strokeCircle(envX + 14, envY - 11, 7.5);
 
     const countDot = this.add
-      .text(envX + 16, envY - 12, '5', {
+      .text(envX + 14, envY - 11, '5', {
         fontFamily: 'Outfit, sans-serif',
-        fontSize: '11px',
+        fontSize: '10px',
         fontStyle: '800',
         color: '#FFFFFF',
       })
       .setOrigin(0.5);
 
     const cardTitle = this.add
-      .text(cardW / 2 - 66, -cardH / 2 + 30, 'رسالة ليكي يا كنزي', {
+      .text(cardW / 2 - 60, -cardH / 2 + 28, 'رسالة ليكي يا كنزي', {
         fontFamily: 'Cairo, Outfit, sans-serif',
-        fontSize: '19px',
+        fontSize: '17px',
         fontStyle: '900',
         color: '#FDE047',
         rtl: true,
@@ -280,34 +291,34 @@ export class MenuScene extends Phaser.Scene {
     const cardBody = this.add
       .text(0, -4, 'في رسالة ليكي بعد كل مستوى\nلو عايزة تشوفيهم كلهم من غير ما تلعبي', {
         fontFamily: 'Cairo, Outfit, sans-serif',
-        fontSize: '15px',
+        fontSize: '13.5px',
         fontStyle: '800',
         color: '#FFFFFF',
         align: 'center',
-        lineSpacing: 5,
+        lineSpacing: 4,
         rtl: true,
       })
       .setOrigin(0.5);
 
-    // Bright eye-catching "دوسي هنا" button inside the card
-    const ctaW = cardW - 36;
-    const ctaH = 40;
-    const ctaContainer = this.add.container(0, cardH / 2 - 30);
+    // Bright eye-catching "دوسي هنا" button inside the card with generous edge clearance
+    const ctaW = cardW - 28;
+    const ctaH = 38;
+    const ctaContainer = this.add.container(0, cardH / 2 - 28);
 
     const ctaBg = this.add.graphics();
     const drawCta = (hover: boolean) => {
       ctaBg.clear();
       ctaBg.fillStyle(hover ? 0xfef08a : 0xfacc15, 1);
-      ctaBg.fillRoundedRect(-ctaW / 2, -ctaH / 2, ctaW, ctaH, 12);
+      ctaBg.fillRoundedRect(-ctaW / 2, -ctaH / 2, ctaW, ctaH, 11);
       ctaBg.lineStyle(2.5, 0x0f172a, 1);
-      ctaBg.strokeRoundedRect(-ctaW / 2, -ctaH / 2, ctaW, ctaH, 12);
+      ctaBg.strokeRoundedRect(-ctaW / 2, -ctaH / 2, ctaW, ctaH, 11);
     };
     drawCta(false);
 
     const ctaLabel = this.add
       .text(0, 0, 'دوسي هنا لمشاهدة كل الرسايل', {
         fontFamily: 'Cairo, Outfit, sans-serif',
-        fontSize: '17px',
+        fontSize: '14.5px',
         fontStyle: '900',
         color: '#0F172A',
         rtl: true,
@@ -315,12 +326,12 @@ export class MenuScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     const sparkleL = this.add
-      .image(-ctaW / 2 + 20, 0, TEXTURE_KEYS.PARTICLE_SPARKLE)
-      .setScale(1.4)
+      .image(-ctaW / 2 + 16, 0, TEXTURE_KEYS.PARTICLE_SPARKLE)
+      .setScale(1.1)
       .setTint(0xec4899);
     const sparkleR = this.add
-      .image(ctaW / 2 - 20, 0, TEXTURE_KEYS.PARTICLE_SPARKLE)
-      .setScale(1.4)
+      .image(ctaW / 2 - 16, 0, TEXTURE_KEYS.PARTICLE_SPARKLE)
+      .setScale(1.1)
       .setTint(0xec4899);
 
     ctaContainer.add([ctaBg, sparkleL, sparkleR, ctaLabel]);
