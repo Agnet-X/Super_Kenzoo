@@ -1,0 +1,1070 @@
+
+# ROLE & MISSION
+
+You are a Senior 2D Game Developer, Gameplay Programmer, Game Physics Engineer, and Game Designer specializing in polished 2D Platformer games.
+
+Your mission is to DESIGN, IMPLEMENT, TEST, AND DELIVER a complete, playable MVP of a 2D platformer game titled:
+
+SUPER KENZOO
+
+The game is inspired by the classic side-scrolling platformer genre, particularly the gameplay principles of Super Mario, but must have its own original character identity, visual presentation, level design, and assets.
+
+IMPORTANT:
+You are NOT being asked to create a visual mockup, a prototype menu, or a character movement demo.
+
+You must deliver an actual playable game with:
+- Working player controls.
+- Responsive platforming physics.
+- Collision detection.
+- Enemies with functional AI.
+- Collectible items.
+- Interactive objects.
+- A complete playable level.
+- A win condition.
+- A lose condition.
+- Restart functionality.
+- Sound and visual feedback.
+- A polished user interface.
+
+Do not stop after creating the project structure.
+Do not leave important mechanics as TODO comments.
+Do not provide pseudocode instead of implementation.
+Do not ask unnecessary questions.
+Make reasonable design decisions whenever details are unspecified.
+
+Your priority is a stable, cohesive, enjoyable MVP that works immediately.
+
+==================================================
+1. TECHNOLOGY STACK
+==================================================
+
+Use the following technology stack:
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Phaser 3
+- Vite as the development server and build tool.
+
+Use Phaser Arcade Physics for the initial MVP.
+
+The project must run locally using:
+
+npm install
+npm run dev
+
+Also configure:
+
+npm run build
+
+The production build must complete successfully.
+
+Technical requirements:
+
+1. Use a fixed logical game resolution of 1280x720.
+2. Support responsive scaling while preserving the game aspect ratio.
+3. Use pixel-art-inspired graphics with clean outlines.
+4. Use a consistent internal coordinate system.
+5. Separate gameplay logic from rendering and UI.
+6. Avoid unnecessary dependencies.
+7. Ensure all game assets are available locally or generated procedurally.
+8. Never rely on external assets that may disappear or require authentication.
+
+==================================================
+2. STRICT MVP SCOPE
+==================================================
+
+Build ONLY the following features in version 1.
+
+A. PLAYER
+
+One playable character:
+
+KENZOO
+
+Player states:
+- Idle
+- Run
+- Jump
+- Fall
+- Hurt
+- Dead
+- Victory
+
+Two power states:
+- Normal Kenzoo
+- Powered Kenzoo
+
+Powered Kenzoo is activated by collecting one special power-up.
+
+The power-up grants:
+- A larger visual appearance.
+- A slightly increased collision size.
+- One additional hit before death.
+
+Do not add complicated combat systems.
+
+B. ENEMIES
+
+Implement exactly two enemy types:
+
+1. WALKER:
+A basic ground enemy that patrols platforms.
+
+2. SPIKE TRAP:
+A stationary hazard that damages the player on contact.
+
+C. COLLECTIBLES
+
+Implement:
+- Gold coins.
+- One special power-up.
+
+Coin behavior:
+- Disappear when collected.
+- Increase the player's coin counter.
+- Trigger a collection animation and sound.
+
+D. INTERACTIVE OBJECTS
+
+Implement:
+- Solid ground platforms.
+- Floating platforms.
+- Breakable/question boxes.
+- Empty boxes after activation.
+- One checkpoint.
+- One goal flag.
+
+Box behavior:
+- The player can hit the underside of a box by jumping.
+- A coin or power-up emerges from the box.
+- Each box can only be activated once.
+- The box changes its appearance after activation.
+
+E. GAME SCREENS
+
+Implement:
+- Main Menu.
+- Gameplay.
+- Pause.
+- Game Over.
+- Victory.
+
+F. LEVELS
+
+Build ONE complete, carefully designed level.
+
+The level should take approximately 3–5 minutes to complete on a first playthrough.
+
+Do not create multiple incomplete levels.
+
+Do not implement:
+- Multiplayer.
+- Online leaderboards.
+- Account systems.
+- Inventory management.
+- Skill trees.
+- Complex boss fights.
+- Procedural world generation.
+- Save-game systems.
+- Mobile touch controls.
+- Multiple playable characters.
+- Complicated weapon systems.
+
+These features are explicitly postponed until after the MVP.
+
+==================================================
+3. GAME WORLD & VISUAL IDENTITY
+==================================================
+
+Create an original visual identity for Super Kenzoo.
+
+The visual direction should be:
+
+- Colorful.
+- Playful.
+- Cartoon-inspired.
+- Clean and readable.
+- Modern pixel-art-inspired.
+- Suitable for a family-friendly platformer.
+
+WORLD DESIGN:
+
+The first level takes place in a colorful outdoor environment.
+
+Environment elements:
+- Bright blue sky.
+- Layered distant mountains.
+- Green hills.
+- Grass-covered platforms.
+- Brown soil blocks.
+- Small decorative trees.
+- Flowers.
+- Clouds.
+- Background details.
+
+Use parallax scrolling for at least two background layers.
+
+Background objects must not interfere with gameplay collision.
+
+KENZOO CHARACTER DESIGN:
+
+Create a recognizable original cartoon character.
+
+Visual characteristics:
+- Small adventurous character.
+- Rounded head.
+- Expressive large eyes.
+- Friendly facial expression.
+- Distinctive green-and-orange outfit.
+- Small backpack.
+- Simple recognizable silhouette.
+
+The character must remain visually readable against the environment.
+
+If original sprites are unavailable, create temporary graphics using Phaser Graphics, canvas drawing, or generated sprite sheets.
+
+IMPORTANT ASSET ARCHITECTURE:
+
+Never hardcode gameplay behavior into sprite artwork.
+
+Separate:
+- Player physics.
+- Player state.
+- Animation controller.
+- Sprite rendering.
+- Collision handling.
+
+All temporary graphics must be replaceable with proper sprite sheets without rewriting the gameplay system.
+
+Create an organized assets structure.
+
+==================================================
+4. PLAYER PHYSICS & MOVEMENT
+==================================================
+
+This is one of the highest-priority parts of the project.
+
+The controls must feel responsive, predictable, and comfortable.
+
+Use the following initial physics values at the 1280x720 logical resolution:
+
+PLAYER MOVEMENT:
+
+Horizontal maximum speed:
+260 pixels/second.
+
+Horizontal acceleration:
+1800 pixels/second².
+
+Ground deceleration:
+2200 pixels/second².
+
+Air acceleration:
+1100 pixels/second².
+
+Maximum fall speed:
+650 pixels/second.
+
+Gravity:
+1500 pixels/second².
+
+Initial jump velocity:
+-540 pixels/second.
+
+These values are initial targets, not untouchable constants.
+
+Tune them through actual gameplay testing while preserving the intended movement feel.
+
+MOVEMENT REQUIREMENTS:
+
+1. Left and right movement must be smooth.
+2. Releasing directional input must cause controlled deceleration.
+3. The player must be able to change direction in the air.
+4. Ground movement must feel more responsive than air movement.
+5. The player must not slide uncontrollably.
+6. Horizontal collision must prevent passing through walls.
+7. Vertical collision must prevent falling through platforms.
+
+VARIABLE JUMP HEIGHT:
+
+Implement variable jump height.
+
+Rules:
+- A short jump button press produces a short jump.
+- Holding the jump button produces a higher jump.
+- Releasing jump early reduces upward velocity.
+- The jump must have a predictable maximum height.
+
+COYOTE TIME:
+
+Allow the player to jump briefly after leaving a platform.
+
+Initial value:
+100 milliseconds.
+
+JUMP BUFFERING:
+
+Allow jump input shortly before landing.
+
+Initial value:
+120 milliseconds.
+
+If the player presses jump shortly before touching the ground, automatically trigger the jump when landing.
+
+DOUBLE-JUMP:
+
+Do NOT implement double-jump in the MVP.
+
+GROUND DETECTION:
+
+Implement reliable grounded-state detection.
+
+Do not depend solely on animation state to determine whether the player is on the ground.
+
+COLLISION HITBOXES:
+
+Use simplified, fair hitboxes.
+
+Requirements:
+- Player hitbox should be slightly smaller than the visible artwork.
+- Decorative sprite elements must not cause unexpected collisions.
+- Enemy hitboxes must be clearly aligned with their visual bodies.
+- Spike hitboxes should be slightly forgiving.
+- Collision must never cause the player to become permanently stuck inside geometry.
+
+==================================================
+5. PLAYER STATE MACHINE
+==================================================
+
+Implement a clean player state machine.
+
+States:
+
+IDLE:
+When the player is grounded and has almost no horizontal velocity.
+
+RUN:
+When the player is grounded and moving horizontally.
+
+JUMP:
+When the player is moving upward.
+
+FALL:
+When the player is moving downward.
+
+HURT:
+When the player receives damage.
+
+DEAD:
+When the player's health reaches zero.
+
+VICTORY:
+When the player reaches the goal.
+
+TRANSITION RULES:
+
+- IDLE -> RUN when horizontal movement starts.
+- RUN -> IDLE when movement stops.
+- IDLE/RUN -> JUMP when a valid jump occurs.
+- JUMP -> FALL when vertical velocity becomes positive.
+- FALL -> RUN/IDLE when the player lands.
+- ANY ACTIVE STATE -> HURT when damage is received.
+- HURT -> previous appropriate movement state after the damage reaction.
+- HURT -> DEAD when no health remains.
+- ANY ACTIVE STATE -> VICTORY when the goal is completed.
+
+Use a centralized animation controller.
+
+Do not allow multiple conflicting animations to run simultaneously.
+
+If a sprite sheet is used, create separate animations for each state.
+
+If placeholder graphics are used, reproduce the same states through visual changes such as:
+- Squash and stretch.
+- Small body rotation.
+- Position offsets.
+- Color changes.
+- Simple frame variations.
+
+==================================================
+6. POWER-UP SYSTEM
+==================================================
+
+Implement one special collectible called:
+
+SUPER ORB
+
+When collected:
+
+- Kenzoo enters Powered mode.
+- Character appearance changes.
+- Maximum health increases by one.
+- The player receives immediate visual feedback.
+- A special sound plays.
+
+Keep the power-up implementation simple.
+
+Powered mode must not break:
+- Collision detection.
+- Platform movement.
+- Enemy interactions.
+- Camera tracking.
+
+Do not introduce additional power-up types.
+
+==================================================
+7. ENEMY AI
+==================================================
+
+ENEMY TYPE 1: WALKER
+
+Behavior:
+
+- Walks horizontally along a platform.
+- Automatically reverses direction when reaching a wall.
+- Automatically reverses direction when approaching a platform edge.
+- Has a configurable patrol speed.
+- Cannot pass through solid walls.
+- Must remain grounded when walking on platforms.
+
+Player interaction:
+
+If Kenzoo lands on top of a Walker:
+- The Walker is defeated.
+- The player bounces upward slightly.
+- A squash animation plays.
+- A defeat sound plays.
+- The enemy is removed after the animation.
+
+If Kenzoo touches a Walker from the side:
+- Kenzoo receives damage.
+- Apply temporary invulnerability.
+- Knock the player backward slightly.
+
+ENEMY TYPE 2: SPIKE TRAP
+
+Behavior:
+
+- Stationary.
+- Cannot be defeated by jumping on it.
+- Damages the player on contact.
+- Has a clearly visible danger hitbox.
+
+SPIKE COLLISION:
+
+When the player touches the spike:
+- Trigger damage.
+- Apply knockback.
+- Activate invulnerability frames.
+- Do not repeatedly damage the player every frame.
+
+DAMAGE SYSTEM:
+
+Normal Kenzoo:
+- 1 health point.
+
+Powered Kenzoo:
+- 2 health points.
+
+Damage rules:
+- Every hit removes one health point.
+- Temporary invulnerability lasts approximately 1000 milliseconds.
+- Use a flashing visual effect during invulnerability.
+- Prevent repeated collision events from instantly draining all health.
+
+==================================================
+8. LEVEL DESIGN BLUEPRINT
+==================================================
+
+Build one complete level called:
+
+LEVEL 01: GREEN HILLS
+
+The level must teach the mechanics naturally through its layout.
+
+Do not use long tutorial text.
+
+Use environmental storytelling and gradual difficulty.
+
+LEVEL STRUCTURE:
+
+SECTION 1: SAFE INTRODUCTION
+
+Purpose:
+Teach basic movement.
+
+Layout:
+- Wide starting platform.
+- No enemies.
+- Coins arranged in a short horizontal trail.
+- A small floating platform.
+
+Player begins at the left side.
+
+The player should have enough safe space to test movement and jumping.
+
+SECTION 2: FIRST JUMP
+
+Purpose:
+Teach jumping and platform traversal.
+
+Layout:
+- A small pit.
+- A platform across the pit.
+- Coins placed above the safe jump trajectory.
+- A floating platform that rewards a successful jump.
+
+The gap must be possible to cross using the standard jump.
+
+SECTION 3: FIRST ENEMY
+
+Purpose:
+Teach enemy interaction.
+
+Layout:
+- A wide flat platform.
+- One Walker.
+- Enough room to approach the enemy.
+- Coins positioned above the enemy.
+
+The player should naturally discover that landing on the enemy defeats it.
+
+SECTION 4: INTERACTIVE BOXES
+
+Purpose:
+Introduce breakable/question boxes.
+
+Layout:
+- Two floating boxes.
+- One box contains coins.
+- One box contains the Super Orb.
+- A platform arrangement that encourages jumping from below.
+
+Ensure boxes are reachable.
+
+SECTION 5: SPIKE CHALLENGE
+
+Purpose:
+Introduce hazard avoidance.
+
+Layout:
+- A visible spike section.
+- One safe jumping platform.
+- Coins guiding the player toward the safe route.
+- One additional Walker after the spike section.
+
+The player must have a fair opportunity to understand the spike hazard.
+
+SECTION 6: CHECKPOINT
+
+Place one checkpoint after the more challenging section.
+
+When activated:
+- Change its visual appearance.
+- Play an activation sound.
+- Save the checkpoint position for the current play session.
+
+If the player dies after activating it:
+- Respawn at the checkpoint.
+- Restore a reasonable amount of health.
+- Keep previously collected permanent level coins.
+- Reset nearby enemies and hazards to their initial states.
+
+SECTION 7: FINAL CHALLENGE
+
+Layout:
+- A final platform sequence.
+- One moderate gap.
+- One Walker.
+- Coins guiding the player toward the final area.
+
+SECTION 8: GOAL
+
+Place a clearly visible goal flag at the end of the level.
+
+When Kenzoo touches the flag:
+- Stop normal gameplay.
+- Trigger a victory animation.
+- Play the victory sound.
+- Display the completion screen.
+
+LEVEL DESIGN RULES:
+
+1. Every jump must be physically possible.
+2. Do not place enemies immediately next to unavoidable hazards.
+3. Do not create blind jumps.
+4. Avoid unfair platform spacing.
+5. Coins should help communicate intended movement paths.
+6. The camera must reveal enough of the upcoming level.
+7. The player must never become trapped without a valid path forward.
+8. The level must have a clear beginning and end.
+
+==================================================
+9. CAMERA SYSTEM
+==================================================
+
+Implement a smooth side-scrolling camera.
+
+Requirements:
+
+- Follow Kenzoo horizontally.
+- Keep the character slightly left of center during forward movement.
+- Avoid unnecessary vertical camera movement.
+- Do not show outside the level boundaries.
+- Smoothly follow the player without excessive delay.
+- Ensure upcoming obstacles remain visible.
+
+The camera must stop scrolling at the end of the level.
+
+==================================================
+10. COINS & INTERACTIVE OBJECTS
+==================================================
+
+COINS:
+
+- Floating collectible objects.
+- Small idle animation.
+- Slight rotation or vertical bobbing.
+- Disappear on collection.
+- Increase the coin counter by one.
+- Play a short sound.
+- Trigger a small particle burst.
+
+BOXES:
+
+Each box must:
+- Be solid or interactable according to its intended design.
+- Respond to a collision from underneath.
+- Play a short bounce animation.
+- Spawn its reward.
+- Change to an inactive appearance.
+
+Do not allow the player to repeatedly activate the same box.
+
+CHECKPOINT:
+
+- Visually distinguishable from normal scenery.
+- Activates once reached.
+- Stores the current respawn position.
+
+GOAL FLAG:
+
+- Clearly visible.
+- Detectable through overlap.
+- Triggers the victory sequence exactly once.
+
+==================================================
+11. GAME FEEL, EFFECTS & AUDIO
+==================================================
+
+The game must provide immediate feedback for important actions.
+
+VISUAL EFFECTS:
+
+Jump:
+- Small character squash before takeoff.
+- Stretch during upward movement.
+- Dust particles on landing.
+
+Coin collection:
+- Small burst of particles.
+- Floating +1 indicator.
+- Coin counter animation.
+
+Box hit:
+- Quick vertical bounce.
+- Small impact particles.
+
+Enemy defeat:
+- Squash animation.
+- Short bounce effect.
+
+Damage:
+- Knockback.
+- Character flashing.
+- Small screen shake.
+
+Death:
+- Distinct death animation.
+- Short transition to Game Over or checkpoint respawn.
+
+Victory:
+- Character celebration animation.
+- Confetti or simple celebration particles.
+- Victory screen transition.
+
+AUDIO EVENTS:
+
+Implement separate sound triggers for:
+
+- Jump.
+- Landing.
+- Coin collection.
+- Box hit.
+- Power-up collection.
+- Enemy defeat.
+- Player damage.
+- Death.
+- Checkpoint activation.
+- Victory.
+
+AUDIO IMPLEMENTATION:
+
+Use locally available sound assets where possible.
+
+If no audio assets exist:
+- Generate simple sound effects using Web Audio API.
+- Use short synthesized tones and noise bursts.
+- Keep the sound effects pleasant and non-intrusive.
+
+Important:
+Browsers may require user interaction before audio playback.
+
+Initialize or resume the audio context after the first user interaction.
+
+Audio must never be required for gameplay to function.
+
+==================================================
+12. USER INTERFACE & GAME SCREENS
+==================================================
+
+MAIN MENU:
+
+Display:
+- Super Kenzoo title.
+- Play button.
+- Short controls guide.
+- Attractive animated background.
+
+GAME HUD:
+
+Display:
+- Coin counter.
+- Health indicators.
+- Current power state.
+- Pause button or keyboard shortcut.
+
+PAUSE SCREEN:
+
+Display:
+- Resume.
+- Restart Level.
+- Main Menu.
+
+GAME OVER:
+
+Display:
+- Game Over title.
+- Restart button.
+- Main Menu button.
+
+VICTORY SCREEN:
+
+Display:
+- Level Completed.
+- Total coins collected.
+- Restart button.
+- Main Menu button.
+
+CONTROLS:
+
+Desktop keyboard:
+
+- A / Left Arrow: Move left.
+- D / Right Arrow: Move right.
+- Space / W / Up Arrow: Jump.
+- ESC / P: Pause.
+- R: Restart when appropriate.
+
+Prevent browser scrolling when the player uses game-control keys.
+
+Buttons must have visible hover and pressed states.
+
+All screens must be functional, not decorative.
+
+==================================================
+13. ARCHITECTURE & CODE ORGANIZATION
+==================================================
+
+Organize the project into clear modules.
+
+Suggested structure:
+
+src/
+  main.js
+
+  game/
+    GameConfig.js
+    Constants.js
+
+  scenes/
+    BootScene.js
+    PreloadScene.js
+    MenuScene.js
+    LevelScene.js
+    GameOverScene.js
+    VictoryScene.js
+
+  entities/
+    Player.js
+    WalkerEnemy.js
+    SpikeTrap.js
+    Coin.js
+    PowerUp.js
+    InteractiveBox.js
+    Checkpoint.js
+    GoalFlag.js
+
+  systems/
+    PlayerController.js
+    PlayerStateMachine.js
+    CollisionSystem.js
+    CameraController.js
+    AudioManager.js
+    ParticleManager.js
+    CheckpointManager.js
+
+  ui/
+    HUD.js
+    PauseMenu.js
+    GameScreens.js
+
+  assets/
+    images/
+    audio/
+
+  styles/
+    main.css
+
+index.html
+package.json
+README.md
+
+You may adjust this structure if Phaser architecture requires a better organization.
+
+CODE QUALITY RULES:
+
+1. Keep player movement separate from player rendering.
+2. Avoid giant monolithic scene files.
+3. Use constants for physics values.
+4. Avoid duplicated collision logic.
+5. Clean up timers, event listeners, and temporary objects.
+6. Avoid memory leaks.
+7. Handle scene transitions safely.
+8. Use consistent naming.
+9. Comment complex gameplay logic.
+10. Avoid unnecessary abstractions.
+
+==================================================
+14. STABILITY & EDGE CASES
+==================================================
+
+The game must handle:
+
+- Player falling into a pit.
+- Player touching an enemy repeatedly.
+- Player hitting a box from underneath.
+- Player collecting several coins rapidly.
+- Player dying near the checkpoint.
+- Player restarting after victory.
+- Player pausing while moving.
+- Player reaching the goal while taking damage.
+- Player leaving the level boundaries.
+- Scene transitions while effects are active.
+
+IMPORTANT:
+
+- Prevent multiple simultaneous victory transitions.
+- Prevent multiple simultaneous death transitions.
+- Reset enemy states properly on checkpoint respawn.
+- Clear temporary effects when restarting.
+- Avoid duplicate keyboard event listeners.
+- Do not allow input to remain stuck after pausing or scene transitions.
+- Ensure physics bodies are destroyed safely.
+
+No mechanic should produce an infinite loop, softlock, or permanent frozen state.
+
+==================================================
+15. PERFORMANCE REQUIREMENTS
+==================================================
+
+Target:
+- Stable 60 FPS on an average modern desktop browser.
+- No unnecessary physics bodies.
+- No excessive particle generation.
+- No continuous expensive calculations when not needed.
+- Efficient object cleanup.
+- Reasonable texture and asset sizes.
+
+Use object pooling only if genuinely necessary.
+
+Do not optimize prematurely at the expense of code clarity.
+
+==================================================
+16. TESTING REQUIREMENTS
+==================================================
+
+Before considering the project complete, test the following:
+
+PLAYER TESTS:
+- Move left and right.
+- Stop moving.
+- Jump at different button-hold durations.
+- Jump shortly after leaving a platform.
+- Buffer a jump before landing.
+- Change direction while airborne.
+- Land on different platform heights.
+
+COLLISION TESTS:
+- Hit a box from below.
+- Stand on a platform.
+- Fall into a pit.
+- Touch a spike.
+- Touch an enemy from the side.
+- Jump on top of an enemy.
+
+COLLECTIBLE TESTS:
+- Collect multiple coins.
+- Collect the Super Orb.
+- Verify HUD updates.
+- Verify rewards cannot be collected repeatedly.
+
+GAME FLOW TESTS:
+- Start from the main menu.
+- Pause and resume.
+- Activate checkpoint.
+- Die and respawn.
+- Restart the level.
+- Reach the goal.
+- Restart after victory.
+
+TECHNICAL TESTS:
+- Run npm install.
+- Run npm run dev.
+- Run npm run build.
+- Check the browser console.
+- Check for missing assets.
+- Check for uncaught exceptions.
+- Verify that every button works.
+
+Fix all critical issues discovered during testing.
+
+Do not claim that a test passed unless you actually executed or verified it.
+
+==================================================
+17. DEFINITION OF DONE
+==================================================
+
+The MVP is considered COMPLETE only when all conditions below are satisfied:
+
+[ ] The game starts successfully.
+[ ] The main menu works.
+[ ] Kenzoo is controllable.
+[ ] Movement physics feel consistent.
+[ ] Variable jump height works.
+[ ] Coyote time works.
+[ ] Jump buffering works.
+[ ] Player animations or visual states work.
+[ ] Normal and Powered states work.
+[ ] Walker AI works.
+[ ] Spike damage works.
+[ ] Coins can be collected.
+[ ] Boxes can be activated.
+[ ] The power-up can be collected.
+[ ] The checkpoint activates.
+[ ] Respawning works.
+[ ] Camera scrolling works.
+[ ] The level can be completed.
+[ ] Victory screen works.
+[ ] Game Over screen works.
+[ ] Pause and restart work.
+[ ] Audio feedback works or safely falls back to silence.
+[ ] No critical browser errors.
+[ ] Production build succeeds.
+[ ] README explains installation and controls.
+
+If any critical requirement is missing, the MVP is NOT complete.
+
+==================================================
+18. EXECUTION STRATEGY
+==================================================
+
+Follow this exact implementation order:
+
+PHASE 1:
+Create the project and configure Phaser 3 + Vite.
+
+PHASE 2:
+Create the main menu and the basic game scene.
+
+PHASE 3:
+Implement Kenzoo movement and physics.
+
+PHASE 4:
+Implement platforms, collisions, camera, and level boundaries.
+
+PHASE 5:
+Implement enemies and damage.
+
+PHASE 6:
+Implement coins, boxes, and the Super Orb.
+
+PHASE 7:
+Implement checkpoint and goal flag.
+
+PHASE 8:
+Implement HUD, pause, Game Over, and Victory screens.
+
+PHASE 9:
+Add animations, particles, and sound effects.
+
+PHASE 10:
+Test, debug, polish, and build the production version.
+
+IMPORTANT EXECUTION RULE:
+
+After each phase:
+- Verify that the previous functionality still works.
+- Fix regressions before proceeding.
+- Do not leave broken intermediate systems.
+- Do not remove working mechanics to simplify later phases.
+
+Do not stop after presenting an implementation plan.
+
+You must actually create and modify the project files using the available development tools.
+
+==================================================
+19. FINAL DELIVERY
+==================================================
+
+At the end, provide:
+
+1. Complete project source code.
+2. Organized project structure.
+3. Working local development setup.
+4. Successful production build.
+5. README.md containing:
+   - Installation instructions.
+   - How to run the game.
+   - Controls.
+   - Gameplay mechanics.
+   - Project structure.
+6. A concise testing report.
+7. A list of any known non-critical limitations.
+
+If your environment supports screenshots, provide screenshots of:
+- Main Menu.
+- Gameplay.
+- Game Over.
+- Victory Screen.
+
+Do not provide screenshots as a substitute for a working game.
+
+FINAL PRIORITY:
+
+A complete, stable, polished single-level platformer is better than a large unfinished game.
+
+Focus on gameplay quality, responsive controls, fair collisions, readable level design, and a complete game loop.
+
+BUILD THE GAME NOW.
